@@ -24,16 +24,21 @@ header p{font-size:17px;font-weight:700;margin-top:6px}
 .retrato img{display:block;width:auto;height:min(36svh,340px);max-width:78vw;object-fit:contain;-webkit-mask:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 82%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
 
 nav{display:grid;gap:9px;width:min(100%,440px)}
-nav a{display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px 6px 8px;border-radius:18px;background:var(--creme);text-decoration:none;box-shadow:0 0 0 1px rgb(201 143 124/.45),0 6px 18px rgb(120 60 50/.2);transition:transform .25s var(--curva)}
-nav a:hover{transform:translateY(-2px)}
-nav a:active{transform:scale(.97)}
+nav a{display:flex;align-items:center;gap:14px;min-height:56px;padding:6px 16px 6px 8px;border-radius:14px;text-decoration:none;touch-action:manipulation;
+  /* Relevo metálico adaptado de Uiverse.io, por elijahgummer: https://uiverse.io/elijahgummer/stale-fireant-57 (licença MIT em LICENCAS.md) */
+  --m1:#CB8A76;--m2:#DDA592;--m3:#FFF0E8;--m4:#E0AA99;--sulco:#A9614D;--luz:#FFE6DB;--sombra:0 3px 6px rgb(74 16 48/.14),0 4px 9px rgb(140 70 52/.35);
+  border:1px solid var(--sulco);background:linear-gradient(160deg,var(--m1),var(--m2),var(--m3),var(--m4),var(--m1)) center/100% 100%;
+  box-shadow:var(--sombra),inset 0 -2px 5px 1px var(--sulco),inset 0 -1px 1px 3px var(--luz);
+  text-shadow:0 1px 2px var(--luz);transition:background-size .3s ease-in-out,box-shadow .2s ease-in-out,transform .2s var(--curva)}
+nav a:is(:hover,:focus-visible){background-size:160% 160%;--sombra:0 10px 20px rgb(74 16 48/.2),0 6px 6px rgb(74 16 48/.18);transform:translateY(-2px)}
+nav a:active{--sombra:0 1px 2px rgb(74 16 48/.3);transform:translateY(2px) scale(.985)}
 nav a:focus-visible{outline:3px solid var(--vinho);outline-offset:3px}
 nav b{display:block;font:700 15px/1.25 var(--display)}
 nav small{display:block;font-size:14px;line-height:1.3}
-nav i{position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--cor)}
+nav i{text-shadow:none;box-shadow:0 2px 5px rgb(74 16 48/.3);position:relative;flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--cor)}
 nav i::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--cor);opacity:0}
 nav svg{position:relative;width:24px;height:24px;fill:var(--creme);overflow:visible}
-.familia{--cor:var(--creme);--vez:0s;background:var(--magenta);color:var(--creme)}
+nav .familia{--cor:var(--creme);--vez:0s;--m1:#A80C48;--m2:#C41257;--m3:#E0246F;--m4:#C81459;--sulco:#7D0835;--luz:#F26A9F;color:var(--creme);text-shadow:0 1px 2px #7D0835}
 .familia svg{fill:var(--magenta)}
 .tiktok{--cor:var(--tiktok);--vez:1.4s}
 .instagram{--cor:var(--instagram);--vez:2.8s}
