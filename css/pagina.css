@@ -9,17 +9,13 @@
 }
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--fundo);color:var(--vinho);font:600 16px/1.4 var(--texto);overflow-x:clip}
-h1,p{margin:0}
 a{color:inherit;-webkit-tap-highlight-color:transparent}
 
 .sala{position:fixed;inset:0;background:
   radial-gradient(60vmax 46vmax at 50% 30%,var(--brilho),transparent 70%),
   linear-gradient(115deg,transparent 8%,rgb(255 241 233/.75) 20%,transparent 33%,rgb(201 143 124/.28) 47%,transparent 60%,rgb(255 241 233/.6) 74%,transparent 88%),
   linear-gradient(165deg,var(--fundo),#EFC6B8 45%,var(--rosegold))}
-main{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto minmax(170px,1fr) auto auto;justify-items:center;padding:calc(30px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom))}
-header{text-align:center}
-h1{font:800 clamp(27px,8vw,40px)/1.05 var(--display)}
-header p{font-size:17px;font-weight:700;margin-top:6px}
+main{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:minmax(170px,1fr) auto auto;justify-items:center;padding:calc(30px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom))}
 .retrato{width:100%;display:grid;place-items:center;padding:12px 0 24px}
 .retrato img{display:block;width:auto;height:min(36svh,340px);max-width:78vw;object-fit:contain;-webkit-mask:linear-gradient(#000 82%,transparent),linear-gradient(90deg,transparent,#000 9% 91%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(#000 82%,transparent) intersect,linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
 
@@ -48,7 +44,7 @@ footer{margin-top:9px;font-size:13px;text-align:center}
 
 /* Cada ícone se mexe na sua vez, num ciclo de 7 segundos. */
 @media(prefers-reduced-motion:no-preference){
-  header,.retrato img,nav a,footer{animation:chega .6s var(--curva) both}
+  .retrato img,nav a,footer{animation:chega .6s var(--curva) both}
   .retrato img{animation-delay:.08s}
   nav a{animation-delay:calc(.16s + var(--vez)*.05)}
   footer{animation-delay:.5s}
@@ -81,9 +77,6 @@ footer{margin-top:9px;font-size:13px;text-align:center}
   main{grid-template-columns:min(66svh,42vw) minmax(0,440px);grid-template-rows:1fr auto auto 1fr auto;column-gap:5vw;justify-content:center;padding:24px 24px 12px}
   .retrato{grid-area:1/1/5/2;padding:0}
   .retrato img{height:min(66svh,560px);max-width:100%}
-  header{grid-area:2/2;justify-self:start;text-align:left;margin-bottom:22px}
-  h1{font-size:clamp(30px,3.600vw,52px)}
-  header p{font-size:20px}
   nav{grid-area:3/2}
   footer{grid-area:5/1/6/3}
 }
